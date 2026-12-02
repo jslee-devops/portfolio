@@ -1,0 +1,28 @@
+# 환경 변수·비밀 정보
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# 에디터·OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 로컬 DB·벡터 저장소
+*.db
+*.sqlite3
+chroma_db/
+img_vdb/
+
+# 과제 산출물 (멀티모달 RAG 노트북 권장)
+data/figures/
+*.pdf
