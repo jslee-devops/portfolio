@@ -8,6 +8,7 @@ FastAPI 학습 기록 저장소입니다.
 |---|---|
 | [step_user_mysql/v1](step_user_mysql/v1) | 회원 관리 v1 — `main.py` 한 파일에 DB·검증·API·화면을 모두 구현 |
 | [step_user_mysql/v2](step_user_mysql/v2) | 회원 관리 v2 — 역할별 계층(config / database / schemas / security / crud / services / routers)으로 분리. [API 테스트 결과서](step_user_mysql/v2/docs/api-test.md) 포함 |
+| [step_user_mysql/study](step_user_mysql/study) | 스터디 노트 — v1→v2 구조 비교, 핵심 개념, 트러블슈팅 |
 
 ## 참고
 
