@@ -487,7 +487,7 @@ def render_detail(request: Request, user_id: int, msg: str = "", error: str = ""
     if user is None:
         raise HTTPException(status_code=404, detail="존재하지 않는 회원입니다. 회원정보가 없습니다.")
     return templates.TemplateResponse(
-                        request, "detail.html", {"user": user_id, "msg": msg, "error": error}, status_code=status_code)
+                        request, "detail.html", {"user": user, "msg": msg, "error": error}, status_code=status_code)
 
 
 
@@ -519,7 +519,7 @@ def page_change_password(
     except HTTPException as e:
         if e.status_code == 404:
             raise 
-        return render_detail(request, user_id, error=validation_message(e), status_code=e.status_code)
+        return render_detail(request, user_id, error=e.detail, status_code=e.status_code)
     return RedirectResponse(f"/users/{user_id}?msg=password", status_code=303)
 
 
@@ -536,5 +536,5 @@ def page_withdraw(request: Request, user_id: int, password: str = Form(...)):
     except HTTPException as e:
         if e.status_code == 404:
             raise
-        return render_detail(request, user_id, error=validation_message(e), status_code=e.status_code)
+        return render_detail(request, user_id, error=e.detail, status_code=e.status_code)
     return RedirectResponse("/?msg=deleted", status_code=303)
