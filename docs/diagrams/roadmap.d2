@@ -1,0 +1,80 @@
+# 학습 로드맵 — 폴더는 실제 학습 순서(원본 파일 날짜) 기준
+vars: {
+  d2-config: {
+    layout-engine: dagre
+    theme: 0
+    pad: 40
+  }
+}
+grid-columns: 1
+grid-gap: 80
+
+classes: {
+  phase: {
+    style: {border-radius: 12; stroke-width: 2; font-size: 22; bold: true}
+  }
+  topic: {
+    style: {border-radius: 8; font-size: 15; shadow: false}
+  }
+}
+
+ai: "① LLM · RAG\n10월 ~ 11월 초" {
+  grid-rows: 1
+  grid-gap: 48
+  class: phase
+  style: {fill: "#EEF2FF"; stroke: "#6366F1"}
+  llm: "week_llm_chatbot\nLCEL 체인 · 페르소나 챗봇" {class: topic}
+  rag: "week_rag_chatbot\n하이브리드 검색 · 리랭킹" {class: topic}
+  parser: "week_rag_parser\nPDF 유형 판별 · 파싱" {class: topic}
+  mm: "week_multimodal_rag\n텍스트·표·이미지 RAG" {class: topic}
+  llm -> rag -> parser -> mm
+}
+
+app: "② AI 서비스\n11월 중순" {
+  grid-rows: 1
+  grid-gap: 48
+  class: phase
+  style: {fill: "#ECFDF5"; stroke: "#10B981"}
+  fashion: "week_fashion_rag\nCLIP 멀티모달 추천" {class: topic}
+  st: "week_streamlit\n검색형 · 채팅형 웹앱" {class: topic}
+  fashion -> st
+}
+
+oop: "③ Python OOP\n11월 중순" {
+  grid-rows: 1
+  grid-gap: 48
+  class: phase
+  style: {fill: "#FFF7ED"; stroke: "#F97316"}
+  cls: "week_class_object\n클래스 · 생성자/소멸자" {class: topic}
+  acc: "week_access_control\n접근 제어 · has-a" {class: topic}
+  inh: "week_inheritance\n상속 · 오버라이딩" {class: topic}
+  poly: "week_polymorphism\n다형성" {class: topic}
+  solid: "week_solid_design_pattern\nSOLID · 디자인 패턴" {class: topic}
+  cls -> acc -> inh -> poly -> solid
+}
+
+net: "④ 네트워크\n11월 말" {
+  grid-rows: 1
+  grid-gap: 48
+  class: phase
+  style: {fill: "#F0F9FF"; stroke: "#0EA5E9"}
+  tcp: "week_tcp_socket\n프로토콜 · 멀티 클라이언트 · 채팅" {class: topic}
+}
+
+be: "⑤ 백엔드 · DB\n11월 말 ~ 12월" {
+  grid-rows: 1
+  grid-gap: 48
+  class: phase
+  style: {fill: "#FDF2F8"; stroke: "#EC4899"}
+  memo: "week_fastapi_memo\n첫 FastAPI 서버" {class: topic}
+  basic: "week_fastapi_basic\n라우팅 · Pydantic" {class: topic}
+  mysql: "week_fastapi_mysql\nPyMySQL · 계층 분리" {class: topic}
+  orm: "week_sqlalchemy_orm\nORM · Depends 세션" {class: topic}
+  thread: "fastapi_basic\n스레드 · Queue · threadpool" {class: topic}
+  memo -> basic -> mysql -> orm -> thread
+}
+
+ai.mm -> app.fashion: "멀티모달 검색 → 서비스" {style.stroke-dash: 4}
+app.st -> oop.cls: "코드 구조화" {style.stroke-dash: 4}
+oop.solid -> net.tcp: "클래스로 서버 설계" {style.stroke-dash: 4}
+net.tcp -> be.memo: "소켓 → HTTP" {style.stroke-dash: 4}
